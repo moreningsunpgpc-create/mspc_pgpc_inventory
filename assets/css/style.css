@@ -1,0 +1,259 @@
+/* 
+   Custom CSS Styles
+   Inventory Management System
+   Responsive & Mobile-Friendly
+*/
+
+/* Root Variables */
+:root {
+    --transition-speed: 0.3s;
+    --border-radius: 8px;
+}
+
+/* Global Styles */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Analytics Dashboard Styles */
+.analytics-chart-container {
+    position: relative;
+    height: 300px;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+.analytics-card {
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+    transition: transform var(--transition-speed) ease;
+}
+
+.analytics-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.chart-wrapper {
+    position: relative;
+    height: auto;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.analytics-stat-badge {
+    font-size: 0.875rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.analytics-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--border-radius);
+}
+
+.analytics-table thead th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.analytics-metric-row {
+    border-bottom: 1px solid #e9ecef;
+    padding: 1rem 0;
+}
+
+.analytics-metric-row:last-child {
+    border-bottom: none;
+}
+
+/* Scrollable Elements */
+.scrollable {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Responsive Helper Classes */
+.hide-on-mobile {
+    display: block;
+}
+
+.show-on-mobile {
+    display: none;
+}
+
+.text-truncate-sm {
+    max-width: 100%;
+}
+
+/* Utility Classes */
+.w-100-mobile {
+    width: 100%;
+}
+
+.no-wrap {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Responsive Images */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Flexible Containers */
+.flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.flex-item {
+    flex: 1 1 auto;
+    min-width: 250px;
+}
+
+/* Responsive Tables */
+@media (max-width: 768px) {
+    .analytics-chart-container {
+        height: 250px;
+    }
+    
+    .table-responsive {
+        font-size: 0.85rem;
+    }
+    
+    /* Hide less important columns on mobile */
+    .hide-on-tablet {
+        display: none;
+    }
+}
+
+/* Print styles for receipts */
+@media print {
+    .navbar, .sidebar, footer, .no-print, .btn, .modal {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+        padding: 0;
+    }
+    
+    .container-fluid, .main-content {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    
+    .card, .table {
+        box-shadow: none !important;
+        page-break-inside: avoid;
+    }
+}
+
+/* Touch-friendly interface */
+@media (hover: none) and (pointer: coarse) {
+    button, a, [role="button"] {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0.75rem;
+    }
+    
+    .stat-card {
+        min-height: 100px;
+    }
+}
+
+/* Large screens */
+@media (min-width: 1920px) {
+    .main-content {
+        padding: 3rem;
+    }
+    
+    .card {
+        margin-bottom: 1.5rem;
+    }
+    
+    .stat-card h3 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Medium screens (tablets) */
+@media (max-width: 768px) {
+    .hide-on-tablet {
+        display: none;
+    }
+    
+    .show-on-tablet {
+        display: block;
+    }
+    
+    .flex-item {
+        min-width: 150px;
+    }
+}
+
+/* Small screens (phones) */
+@media (max-width: 576px) {
+    .hide-on-mobile {
+        display: none;
+    }
+    
+    .show-on-mobile {
+        display: block;
+    }
+    
+    .flex-container {
+        gap: 0.5rem;
+    }
+    
+    .flex-item {
+        min-width: 100%;
+        flex-basis: 100%;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 360px) {
+    .flex-container {
+        gap: 0.25rem;
+    }
+}
